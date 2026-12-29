@@ -1,23 +1,13 @@
-import sharp from 'sharp';
-import { readFileSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import puppeteer from 'puppeteer'
+import { fileURLToPath } from 'node:url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const svgPath = join(__dirname, '../public/og-image.svg');
-const pngPath = join(__dirname, '../public/og-image.png');
-
-const svgBuffer = readFileSync(svgPath);
-
-sharp(svgBuffer)
-  .resize(1200, 630)
-  .png()
-  .toFile(pngPath)
-  .then(() => {
-    console.log('og-image.png generated successfully!');
-  })
-  .catch((err) => {
-    console.error('Error generating og-image.png:', err);
-  });
+const source = new URL('../public/og-image.svg', import.meta.url)
+const browser = await puppeteer.launch({ headless: true })
+try {
+  const page = await browser.newPage()
+  await page.setViewport({ width: 1200, height: 630 })
+  await page.goto(source.href, { waitUntil: 'networkidle0' })
+  await page.screenshot({ path: fileURLToPath(new URL('og-image.png', source)) })
+} finally {
+  await browser.close()
+}

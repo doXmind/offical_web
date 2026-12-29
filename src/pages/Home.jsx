@@ -7,10 +7,10 @@ const MAC_DOWNLOAD_URL = 'https://github.com/doXmind/releases/releases/latest/do
 const RELEASES_URL = 'https://github.com/doXmind/releases/releases/latest'
 const GITHUB_URL = 'https://github.com/doXmind'
 const DOCS_URL = 'https://docs.doxmind.com'
-const LATEST_VERSION = '1.11.1'
+const LATEST_VERSION = '1.12.0'
 
 function Brand() {
-  return <span className="brand"><img src="/doxmind-app-icon.png" alt="" width="32" height="32" /><span>doXmind</span></span>
+  return <img className="brand" src="/doXmind-horizontal-white.svg" alt="" width="128" height="32" />
 }
 
 function Reveal({ children, className = '', as = 'div', ...rest }) {
@@ -28,7 +28,7 @@ function Reveal({ children, className = '', as = 'div', ...rest }) {
 }
 
 function ProductShot({ src, alt, priority = false, detail }) {
-  return <div className={detail ? `product-stage stage-${detail}` : undefined}><div className="frame"><img src={src} width="1400" height={priority ? 700 : 900} alt={alt}
+  return <div className={detail ? `product-stage stage-${detail}` : undefined}><div className="frame"><img src={src} width={priority ? 1500 : undefined} height={priority ? 750 : undefined} alt={alt}
     loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} /></div></div>
 }
 
@@ -36,17 +36,17 @@ const FEATURES = [
   {
     title: 'Write naturally.',
     description: 'From a sentence to a table. Everything stays Markdown.',
-    image: 'insert', alt: 'The searchable Insert block menu in the doXmind 1.11.0 dark editor',
+    image: 'insert', alt: 'The searchable Insert block menu in the doXmind 1.12.0 dark editor',
   },
   {
     title: 'Keep it yours.',
     description: 'Local files. Linked notes. Open them with any Markdown app.',
-    image: 'writing', alt: 'A local Markdown note with a Reading List wiki link in doXmind 1.11.0',
+    image: 'writing', alt: 'A floating formatting toolbar and a Reading List wiki link in doXmind 1.12.0',
   },
   {
     title: 'Bring your references.',
     description: 'PDFs and spreadsheets beside your notes. Originals stay untouched.',
-    image: 'attachment', alt: 'A read-only PDF attachment in doXmind 1.11.0 with Open externally and Reveal in Finder actions',
+    image: 'attachment', alt: 'A read-only PDF attachment in doXmind 1.12.0 with Open externally and Reveal in Finder actions',
   },
 ]
 
@@ -62,7 +62,7 @@ export default function Home() {
 
   return (
     <div className="site-shell">
-      <SEO path={canonicalPath} />
+      <SEO path={canonicalPath} version={LATEST_VERSION} />
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header" data-scrolled={scrolled}>
         <div className="header-inner">
@@ -78,14 +78,16 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-atmosphere" aria-hidden="true" />
           <div className="hero-inner content-width">
-            <img className="hero-icon" src="/doxmind-app-icon.png" alt="" width="64" height="64" />
-            <h1 id="hero-title">doXmind</h1>
+            <h1 id="hero-title">
+              <span>doXmind</span>
+              <img src="/doXmind-stacked-white.svg" alt="" width="220" height="154" />
+            </h1>
             <p className="hero-lede">A local Markdown workspace.</p>
             <a className="btn btn-lg" href={MAC_DOWNLOAD_URL} data-testid="mac-download">Download for macOS</a>
           </div>
           <div className="hero-shot content-width">
-            <ProductShot src="/doxmind-1.11.0-workspace-wide.png" priority
-              alt="doXmind 1.11.0 in dark mode with a local workspace, linked notes, a table and tasks" />
+            <ProductShot src="/doxmind-1.12.0-workspace-wide.png" priority
+              alt="A photo shoot plan in doXmind 1.12.0 with local notes, a shot list and linked references" />
           </div>
         </section>
         <section className="features content-width" id="product" aria-label="What doXmind does">
@@ -96,7 +98,7 @@ export default function Home() {
                 <p>{feature.description}</p>
               </Reveal>
               <Reveal className="feature-visual">
-                <ProductShot src={`/doxmind-1.11.0-${feature.image}.png`} alt={feature.alt} detail={feature.image} />
+                <ProductShot src={`/doxmind-1.12.0-${feature.image}.png`} alt={feature.alt} detail={feature.image} />
               </Reveal>
             </div>
           ))}

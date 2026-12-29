@@ -33,8 +33,6 @@ h1, h2, h3, p { margin: 0; }
 .site-header { position: fixed; inset: 0 0 auto; height: 66px; z-index: 100; background: transparent; border-bottom: 1px solid transparent; }
 .site-header[data-scrolled='true'] { background: rgba(5,5,5,.8); backdrop-filter: blur(20px); border-bottom-color: #222; }
 .header-inner { height: 100%; width: min(1280px, calc(100% - var(--edge) * 2)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 23px; font-weight: 500; letter-spacing: -.045em; }
-.brand img { width: 32px; height: 32px; }
 .header-actions { display: flex; align-items: center; gap: 30px; }
 .header-ghost { font-size: 14px; color: var(--muted); transition: color 160ms; }
 .header-ghost:hover, .footer-links a:hover { color: #fff; }
@@ -47,8 +45,8 @@ h1, h2, h3, p { margin: 0; }
 .hero-atmosphere { position: absolute; z-index: 0; top: 66px; right: 0; left: 0; height: 850px; background: url('/hero-atmosphere.png') top center / cover no-repeat; pointer-events: none; }
 .hero-inner, .hero-shot { position: relative; }
 .hero-inner { text-align: center; }
-.hero-icon { width: 76px; height: 76px; margin: 0 auto 30px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
-h1 { font-size: clamp(48px, 4.5vw, 64px); font-weight: 450; line-height: 1.05; letter-spacing: -.045em; }
+#hero-title img { margin-inline: auto; height: auto; }
+#hero-title span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero-lede { margin: 24px auto 34px; max-width: 690px; font-size: 20px; line-height: 1.6; color: #b9b9b9; }
 .hero-shot { margin-top: 88px; }
 .hero-shot .frame { box-shadow: none; border-color: #292929; border-radius: 8px; }
@@ -68,13 +66,9 @@ h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.16; font-weight: 450; let
 .product-stage { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
 .product-stage::before { content: ''; position: absolute; inset: -24px; z-index: -1; background: #26303c url('/hero-atmosphere.png') right top / cover; filter: blur(22px) brightness(2.2) saturate(.55); }
 .product-stage .frame { position: relative; flex: none; border: 0; border-radius: 10px; box-shadow: 0 16px 40px #0005; }
-.product-stage img { position: absolute; max-width: none; height: auto; }
-.stage-insert .frame { width: 32%; aspect-ratio: 448 / 618; }
-.stage-insert img { width: 442.86%; left: -101.34%; top: -59.87%; }
-.stage-writing .frame { width: 76%; aspect-ratio: 2.8; border-radius: 8px; }
-.stage-writing img { width: 283.43%; left: -72.85%; top: -122%; }
-.stage-attachment .frame { width: 80%; aspect-ratio: 952 / 308; border-radius: 14px; }
-.stage-attachment img { width: 208.4%; left: -77.52%; top: -166.23%; }
+.stage-insert .frame { width: 32%; aspect-ratio: 314 / 434; }
+.stage-writing .frame { width: 76%; aspect-ratio: 470 / 146; border-radius: 8px; }
+.stage-attachment .frame { width: 80%; aspect-ratio: 672 / 218; border-radius: 14px; }
 .download { padding-block: 130px; text-align: center; }
 .download-icon { margin: 0 auto 22px; }
 .download h2 { margin-bottom: 32px; font-size: clamp(32px, 3.6vw, 50px); }
@@ -93,20 +87,18 @@ h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.16; font-weight: 450; let
 @media (max-width: 640px) {
   :root { --edge: 24px; }
   .site-header { height: 62px; }
-  .brand { font-size: 20px; gap: 6px; }
-  .brand img { width: 28px; height: 28px; }
+  .brand { width: 120px; height: 30px; }
   .header-actions { gap: 0; }
   .header-ghost, .desktop-label { display: none; }
   .btn-sm { font-size: 13px; padding: 7px 13px; }
   .hero { padding-top: 118px; }
   .hero-atmosphere { top: 62px; height: 530px; background-position: 65% top; opacity: .65; }
-  h1 { font-size: clamp(43px, 10.8vw, 66px); }
+  #hero-title img { width: 180px; }
   .hero-lede { font-size: 20px; max-width: 330px; margin: 21px auto 27px; }
   .hero-shot { margin-top: 34px; }
   .hero-shot .frame { aspect-ratio: 2 / 1; }
   .frame { border-radius: 7px; }
   .hero-shot .frame { border-radius: 9px; }
-  .hero-icon { width: 64px; height: 64px; }
   .product-stage { border-radius: 5px; }
   .feature, .feature-reverse { grid-template-columns: 1fr; gap: 28px; padding-block: 40px; }
   .feature-reverse .feature-copy, .feature-reverse .feature-visual { order: initial; }
