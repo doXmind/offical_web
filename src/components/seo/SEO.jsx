@@ -9,7 +9,7 @@ const title = 'doXmind — Fully Local Markdown Knowledge Workspace'
 const description =
   'A fully local, Markdown-native knowledge workspace with portable Pages and read-only Attachments. No account, cloud sync, telemetry, or AI runtime.'
 
-const structuredData = [
+const structuredData = (version) => [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -24,6 +24,7 @@ const structuredData = [
     name: 'doXmind',
     applicationCategory: 'ProductivityApplication',
     operatingSystem: 'macOS',
+    softwareVersion: version,
     description,
     downloadUrl: DOWNLOAD_URL,
     featureList: [
@@ -37,7 +38,7 @@ const structuredData = [
   },
 ]
 
-export default function SEO({ path = '/' }) {
+export default function SEO({ path = '/', version }) {
   const canonicalUrl = path === '/download' ? DOWNLOAD_URL : SITE_URL
 
   return (
@@ -60,7 +61,7 @@ export default function SEO({ path = '/' }) {
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={IMAGE_URL} />
 
-      {structuredData.map((schema) => (
+      {structuredData(version).map((schema) => (
         <script key={schema['@type']} type="application/ld+json">
           {JSON.stringify(schema)}
         </script>

@@ -38,9 +38,15 @@ try {
   assert.match(await desktop.title(), /Fully Local Markdown Knowledge Workspace/)
   const heroHeading = await desktop.$eval('h1', (node) => node.textContent)
   assert.equal(heroHeading.trim(), 'doXmind')
-  assert.equal(
-    await desktop.$eval('.brand img', (node) => node.getAttribute('src')),
-    '/doxmind-app-icon.png',
+  assert.deepEqual(
+    await desktop.$$eval('.brand, #hero-title img', (nodes) =>
+      nodes.map((node) => [node.getAttribute('src'), node.naturalWidth, node.naturalHeight]),
+    ),
+    [
+      ['/doXmind-horizontal-white.svg', 144, 36],
+      ['/doXmind-stacked-white.svg', 200, 140],
+      ['/doXmind-horizontal-white.svg', 144, 36],
+    ],
   )
   const macDownloadUrl =
     'https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg'
@@ -53,19 +59,19 @@ try {
   assert.deepEqual(
     await desktop.$$eval('.frame img', (nodes) => nodes.map((node) => node.getAttribute('src'))),
     [
-      '/doxmind-1.11.0-workspace-wide.png',
-      '/doxmind-1.11.0-insert.png',
-      '/doxmind-1.11.0-writing.png',
-      '/doxmind-1.11.0-attachment.png',
+      '/doxmind-1.12.0-workspace-wide.png',
+      '/doxmind-1.12.0-insert.png',
+      '/doxmind-1.12.0-writing.png',
+      '/doxmind-1.12.0-attachment.png',
     ],
   )
   assert.deepEqual(
     await desktop.$$eval('.frame img', (nodes) => nodes.map((node) => node.getAttribute('alt'))),
     [
-      'doXmind 1.11.0 in dark mode with a local workspace, linked notes, a table and tasks',
-      'The searchable Insert block menu in the doXmind 1.11.0 dark editor',
-      'A local Markdown note with a Reading List wiki link in doXmind 1.11.0',
-      'A read-only PDF attachment in doXmind 1.11.0 with Open externally and Reveal in Finder actions',
+      'A photo shoot plan in doXmind 1.12.0 with local notes, a shot list and linked references',
+      'The searchable Insert block menu in the doXmind 1.12.0 dark editor',
+      'A floating formatting toolbar and a Reading List wiki link in doXmind 1.12.0',
+      'A read-only PDF attachment in doXmind 1.12.0 with Open externally and Reveal in Finder actions',
     ],
   )
   await revealScrolledContent(desktop)
@@ -79,7 +85,7 @@ try {
   for (const requiredSurface of [
     'doXmind', 'A local Markdown workspace.',
     'Write naturally.', 'Keep it yours.', 'Bring your references.',
-    'Originals stay untouched.', 'v1.11.1',
+    'Originals stay untouched.', 'v1.12.0',
   ]) {
     assert.equal(bodyText.includes(requiredSurface), true, `${requiredSurface} should appear`)
   }
@@ -127,6 +133,7 @@ try {
     (schema) => schema['@type'] === 'SoftwareApplication',
   )
   assert.ok(softwareSchema)
+  assert.equal(softwareSchema.softwareVersion, '1.12.0')
   assert.ok(softwareSchema.featureList.includes('Read-only PDF, spreadsheet, and HTML Attachments'))
   assert.equal(softwareSchema.featureList.includes('PDF annotation and document tools'), false)
   assert.equal(softwareSchema.featureList.includes('Excel workbook editing'), false)
@@ -190,7 +197,7 @@ try {
   assert.equal((await legacy.$$('input')).length, 0)
   await legacy.close()
 
-  console.log('Site checks passed: 1.11.1 product boundary, Block editing copy, imagery, desktop, mobile, /download, and retired /login surface')
+  console.log('Site checks passed: 1.12.0 product boundary, Block editing copy, imagery, desktop, mobile, /download, and retired /login surface')
 } finally {
   await browser.close()
 }

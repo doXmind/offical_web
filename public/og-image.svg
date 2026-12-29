@@ -1,6 +1,6 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#eaf0ff" />
-  <image href="/doxmind-app-icon.png" x="490" y="120" width="220" height="220" />
-  <text x="600" y="420" fill="#101114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="72" font-weight="600">doXmind</text>
-  <text x="600" y="475" fill="#62666f" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24">Your documents, on your computer.</text>
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="doXmind — A local Markdown workspace.">
+  <rect width="1200" height="630" fill="#000" />
+  <image href="hero-atmosphere.png" width="1200" height="630" preserveAspectRatio="xMidYMid slice" />
+  <image href="doXmind-stacked-white.svg" x="420" y="150" width="360" height="252" />
+  <text x="600" y="478" fill="#c3c3c3" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36">A local Markdown workspace.</text>
 </svg>
