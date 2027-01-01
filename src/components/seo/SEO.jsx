@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { DESKTOP_REPO, DESKTOP_LICENSE } from '../../config/desktop.js'
 
 const SITE_URL = 'https://doxmind.com'
 const DOWNLOAD_URL = `${SITE_URL}/download`
@@ -7,7 +8,7 @@ const APP_ICON_URL = `${SITE_URL}/doxmind-app-icon.png`
 
 const title = 'doXmind — Fully Local Markdown Knowledge Workspace'
 const description =
-  'A fully local, Markdown-native knowledge workspace with portable Pages and read-only Attachments. No account, cloud sync, telemetry, or AI runtime.'
+  'doXmind is an open-source Markdown app for Mac, licensed under Apache-2.0. Write and link local files without an account, cloud sync, telemetry, or AI runtime.'
 
 const structuredData = (version) => [
   {
@@ -25,6 +26,8 @@ const structuredData = (version) => [
     applicationCategory: 'ProductivityApplication',
     operatingSystem: 'macOS',
     softwareVersion: version,
+    license: DESKTOP_LICENSE,
+    sameAs: [DESKTOP_REPO],
     description,
     downloadUrl: DOWNLOAD_URL,
     featureList: [
@@ -46,7 +49,7 @@ export default function SEO({ path = '/', version }) {
       <title>{title}</title>
       <meta name="title" content={title} />
       <meta name="description" content={description} />
-      <meta name="keywords" content="local knowledge workspace, desktop markdown editor, portable markdown, local files, offline notes" />
+      <meta name="keywords" content="local knowledge workspace, open-source desktop Markdown editor, portable markdown, local files, offline notes" />
       <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:type" content="website" />

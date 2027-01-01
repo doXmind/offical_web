@@ -2,6 +2,8 @@
 
 Marketing site for doXmind, a fully local, Markdown-native knowledge workspace.
 
+The [desktop app](https://github.com/doXmind/doXmind) is open source under [Apache-2.0](https://github.com/doXmind/doXmind/blob/main/LICENSE). The doXmind name, logo and visual identity are covered by a separate [trademark policy](https://github.com/doXmind/doXmind/blob/main/TRADEMARKS.md).
+
 ## Product boundary
 
 - A Markdown Page is the only first-class editing surface.
@@ -32,7 +34,7 @@ npm run preview -- --host 127.0.0.1 --port 4173
 npm run test:site
 ```
 
-The browser check covers the current 1.12.0 product boundary, Block interaction copy, structured data, existing screenshots, desktop and mobile layout, scroll-revealed content, the stable download link, and the retired login surface.
+The browser check covers the 1.12.1 desktop license and product boundary, Block interaction copy, structured data, existing screenshots, desktop and mobile layout, scroll-revealed content, the stable download link, and the retired login surface.
 
 ## Current assets
 
@@ -52,7 +54,7 @@ The design uses a centered product-name hero, one-line introduction, restrained 
 
 ## Release coordination
 
-Do not deploy a version-labelled website update before the matching GitHub release is public. For 1.12.0, publish the verified release as `latest` first, then deploy this site and confirm that the stable DMG URL resolves to the 1.12.0 asset.
+Do not deploy a version-labelled website update before the matching GitHub release is public. For 1.12.1, publish the verified release as `latest` first, then deploy this site and confirm that the stable DMG URL resolves to the 1.12.1 asset.
 
 The production domain is served by AWS Amplify app `d351nqkrq9u4zw` (`us-east-1`), which automatically builds `main`. The repository also runs a GitHub Pages deployment. Verify the matching Amplify job and the actual `doxmind.com` response before reporting production completion.
 
@@ -60,4 +62,4 @@ The production domain is served by AWS Amplify app `d351nqkrq9u4zw` (`us-east-1`
 
 - Website: [doxmind.com](https://doxmind.com)
 - Documentation: [docs.doxmind.com](https://docs.doxmind.com)
-- GitHub: [github.com/doXmind](https://github.com/doXmind)
+- Desktop source: [github.com/doXmind/doXmind](https://github.com/doXmind/doXmind)

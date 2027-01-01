@@ -4,6 +4,17 @@ import puppeteer from 'puppeteer'
 const baseUrl = process.env.SITE_URL || 'http://127.0.0.1:4173'
 const browser = await puppeteer.launch({ headless: true })
 const consoleErrors = []
+const desktopRepo = 'https://github.com/doXmind/doXmind'
+const desktopLicense = `${desktopRepo}/blob/main/LICENSE`
+
+async function checkDesktopLicense(page) {
+  assert.match(await page.$eval('#download', (node) => node.innerText), /open source under Apache-2\.0/)
+  assert.deepEqual(
+    await page.$$eval('.download-license a', (links) => links.map((link) => link.href)),
+    [desktopRepo, desktopLicense],
+  )
+  assert.ok(await page.$(`footer a[href="${desktopRepo}/blob/main/TRADEMARKS.md"]`))
+}
 
 async function openPage(path, viewport, { collectConsoleErrors = true } = {}) {
   const page = await browser.newPage()
@@ -85,7 +96,7 @@ try {
   for (const requiredSurface of [
     'doXmind', 'A local Markdown workspace.',
     'Write naturally.', 'Keep it yours.', 'Bring your references.',
-    'Originals stay untouched.', 'v1.12.0',
+    'Originals stay untouched.', 'v1.12.1',
   ]) {
     assert.equal(bodyText.includes(requiredSurface), true, `${requiredSurface} should appear`)
   }
@@ -133,7 +144,10 @@ try {
     (schema) => schema['@type'] === 'SoftwareApplication',
   )
   assert.ok(softwareSchema)
-  assert.equal(softwareSchema.softwareVersion, '1.12.0')
+  assert.equal(softwareSchema.softwareVersion, '1.12.1')
+  assert.equal(softwareSchema.license, desktopLicense)
+  assert.ok(softwareSchema.sameAs.includes(desktopRepo))
+  await checkDesktopLicense(desktop)
   assert.ok(softwareSchema.featureList.includes('Read-only PDF, spreadsheet, and HTML Attachments'))
   assert.equal(softwareSchema.featureList.includes('PDF annotation and document tools'), false)
   assert.equal(softwareSchema.featureList.includes('Excel workbook editing'), false)
@@ -159,6 +173,7 @@ try {
   assert.ok(overflow <= 1, `mobile page overflows horizontally by ${overflow}px`)
   assert.equal(await mobile.$eval('.header-ghost', (node) => getComputedStyle(node).display), 'none')
   await revealScrolledContent(mobile)
+  await checkDesktopLicense(mobile)
   await mobile.screenshot({ path: '/tmp/doxmind-website-mobile.png', fullPage: true })
   await mobile.close()
 
@@ -174,6 +189,7 @@ try {
   await reduced.close()
 
   const download = await openPage('/download/', { width: 1280, height: 900 })
+  await checkDesktopLicense(download)
   await new Promise((resolve) => setTimeout(resolve, 350))
   const downloadPosition = await download.$eval('#download', (node) => ({
     top: node.getBoundingClientRect().top,
@@ -197,7 +213,7 @@ try {
   assert.equal((await legacy.$$('input')).length, 0)
   await legacy.close()
 
-  console.log('Site checks passed: 1.12.0 product boundary, Block editing copy, imagery, desktop, mobile, /download, and retired /login surface')
+  console.log('Site checks passed: 1.12.1 desktop license and product boundary, Block editing copy, 1.12.0 imagery, desktop, mobile, /download, and retired /login surface')
 } finally {
   await browser.close()
 }

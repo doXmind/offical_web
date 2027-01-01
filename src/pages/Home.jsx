@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, DownloadSimple } from '@phosphor-icons/react'
 import SEO from '../components/seo/SEO.jsx'
+import { DESKTOP_REPO, DESKTOP_LICENSE, TRADEMARK_POLICY } from '../config/desktop.js'
 
 const MAC_DOWNLOAD_URL = 'https://github.com/doXmind/releases/releases/latest/download/doXmind-mac-arm64.dmg'
 const RELEASES_URL = 'https://github.com/doXmind/releases/releases/latest'
-const GITHUB_URL = 'https://github.com/doXmind'
 const DOCS_URL = 'https://docs.doxmind.com'
-const LATEST_VERSION = '1.12.0'
+const LATEST_VERSION = '1.12.1'
 
 function Brand() {
   return <img className="brand" src="/doXmind-horizontal-white.svg" alt="" width="128" height="32" />
@@ -69,7 +69,7 @@ export default function Home() {
           <a href="/" aria-label="doXmind home"><Brand /></a>
           <nav className="header-actions" aria-label="Main navigation">
             <a className="header-ghost" href={DOCS_URL} target="_blank" rel="noreferrer">Docs</a>
-            <a className="header-ghost" href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
+            <a className="header-ghost" href={DESKTOP_REPO} target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn btn-sm" href={MAC_DOWNLOAD_URL} data-testid="mac-download">Download<span className="desktop-label"> for macOS</span></a>
           </nav>
         </div>
@@ -109,6 +109,10 @@ export default function Home() {
             <h2 id="download-title">Start writing.</h2>
             <a className="btn btn-lg" href={MAC_DOWNLOAD_URL} data-testid="mac-download"><DownloadSimple size={18} /> Download for macOS</a>
             <div className="download-meta"><span>Apple silicon · v{LATEST_VERSION}</span><a href={RELEASES_URL} target="_blank" rel="noreferrer">Release notes <ArrowUpRight size={13} /></a></div>
+            <p className="download-license">
+              The desktop app is <a href={DESKTOP_REPO} target="_blank" rel="noreferrer">open source</a> under{' '}
+              <a href={DESKTOP_LICENSE} target="_blank" rel="noreferrer">Apache-2.0</a>.
+            </p>
           </Reveal>
         </section>
       </main>
@@ -117,7 +121,8 @@ export default function Home() {
         <nav className="footer-links" aria-label="Footer">
           <a href="#product">Features</a>
           <a href={DOCS_URL} target="_blank" rel="noreferrer">Docs</a>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={DESKTOP_REPO} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={TRADEMARK_POLICY} target="_blank" rel="noreferrer">Trademarks</a>
         </nav>
         <span className="copyright">© 2026 doXmind</span>
       </footer>
