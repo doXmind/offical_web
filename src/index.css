@@ -72,17 +72,21 @@ h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.16; font-weight: 450; let
 .download { padding-block: 130px; text-align: center; }
 .download-icon { margin: 0 auto 22px; }
 .download h2 { margin-bottom: 32px; font-size: clamp(32px, 3.6vw, 50px); }
-.download p { margin: 19px 0 29px; color: var(--muted); font-size: 18px; }
+.download-license { margin-top: 10px; color: var(--muted); font-size: 14px; text-wrap: balance; }
+.download-license a { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #555; }
+.download-license a:hover { color: #fff; text-decoration-color: currentColor; }
 .download-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 19px; font-size: 14px; color: #aaa; }
 .download-meta a { display: inline-flex; gap: 4px; align-items: center; }
 .download-meta a:hover { color: #fff; }
 .site-footer { padding: 35px 0; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 40px; }
-.footer-links { display: flex; gap: 30px; margin-left: auto; font-size: 16px; color: var(--muted); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-left: auto; font-size: 16px; color: var(--muted); }
 .copyright { color: var(--muted); font-size: 14px; }
 @media (min-width: 1600px) { .hero-atmosphere { background-size: 1600px auto; } }
 @media (max-width: 900px) {
   :root { --edge: 40px; }
   .feature, .feature-reverse { gap: 30px; grid-template-columns: 1fr 1.7fr; }
+  .site-footer { gap: 24px; }
+  .footer-links { gap: 12px 18px; font-size: 14px; }
 }
 @media (max-width: 640px) {
   :root { --edge: 24px; }
@@ -104,11 +108,10 @@ h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.16; font-weight: 450; let
   .feature-reverse .feature-copy, .feature-reverse .feature-visual { order: initial; }
   .feature-copy p { font-size: 18px; margin-top: 14px; }
   .features { padding-top: 40px; padding-bottom: 20px; }
-  .site-footer { flex-wrap: wrap; gap: 24px; }
-  .footer-links { margin-left: 0; gap: 24px; }
+  .site-footer { flex-wrap: wrap; }
+  .footer-links { margin-left: 0; }
   .copyright { width: 100%; }
   .download { padding-block: 65px; }
-  .download p { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
